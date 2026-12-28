@@ -200,6 +200,9 @@ def test_lease_size_stays_within_the_machine_and_the_caps(monkeypatch):
     assert hook.lease_size(4, 4, dict(st, max_cpu_cores=2, max_ram_gb=1)) == (2, 1)
     assert hook.lease_size(4, 4, dict(st, ram_headroom_gb=15)) is None
     assert hook.lease_size(4, 4, dict(st, backends={"mac": False})) is None
+    # where the coordinator knows that it is an estimate, it cuts the memory itself, to what is free
+    assert hook.lease_size(hook.ALL, 8, st, True) == (4, 8)
+    assert hook.lease_size(4, 8, dict(st, max_cpu_cores=2, max_ram_gb=5), True) == (2, 5)
 
 
 def serve_once(body, status="200 OK", after=0):

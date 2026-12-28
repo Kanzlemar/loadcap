@@ -45,6 +45,8 @@ coordinator is stopped, the plugin does nothing and your commands run as usual.
   commands it knows to be heavy, such as `cargo build`, `next build`, `pytest -n 8` or `docker build`. Everything else stays as it is.
 - **One skill** that explains to the agent when and how to use `loadcap run`.
 
+Gemini CLI has its own package of the same hook: `gemini-extension.json` and `hooks/` in the root of the repository.
+
 The hook never blocks a command and never approves one. Claude Code shows you the changed command in its permission
 prompt. If one of your own permission rules names a command, the hook leaves that command alone. It reads those rules from the
 settings files only, so it can't see rules given with `--allowedTools` or `--disallowedTools`.
